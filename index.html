@@ -800,23 +800,36 @@ nav a:hover {
         margin-bottom: 45px;
     }
 
+    /* 3 equal columns, all photos in one row */
     .moments-grid {
-        grid-template-columns: 1fr;
-        gap: 45px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        align-items: start;
     }
 
-    .moment:nth-child(n) { margin-top: 0; }
-
-    /* Gentle stagger kept on mobile */
-    .moment:nth-child(2) {
-        width: 85%;
-        margin-left: auto;
+    /* Reset everything the 900px / desktop rules set */
+    .moment:nth-child(n) {
+        grid-column: auto;      /* <- photo 1 full-width wena eka nawaththanawa */
+        width: auto;
+        margin: 0;
     }
 
+    /* Identical frame for all three */
     .moment:nth-child(1) .moment-frame,
     .moment:nth-child(2) .moment-frame,
     .moment:nth-child(3) .moment-frame {
-        aspect-ratio: 4 / 5;
+        aspect-ratio: 2 / 3;
+    }
+
+    .moment figcaption {
+        margin-top: 8px;
+        gap: 6px;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .moment figcaption span {
+        font-size: 10px;
     }
 }
 
