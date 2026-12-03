@@ -704,6 +704,16 @@ nav a:hover {
     .portfolio-grid {
         grid-template-columns: 1fr;
     }
+
+    /* Show each photo at its full natural height (no cropping) */
+    .portfolio-item.tall img,
+    .portfolio-item.large img,
+    .portfolio-item.medium img,
+    .portfolio-item img {
+        height: auto;
+        min-height: 0;
+        object-fit: contain;
+    }
 }
 
 
